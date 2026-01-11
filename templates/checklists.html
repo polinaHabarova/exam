@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Чек-листы - {{ subject }} ({{ exam }})</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>Чек-листы</h1>
+        <p class="subtitle">{{ subject }} ({{ exam }})</p>
+
+        <a href="javascript:history.back()" class="btn back-btn">← Назад</a>
+
+        <div class="checklists-container">
+            <div class="checklist-section">
+                <h2>Первая часть</h2>
+                <p>Материалы для подготовки к первой части экзамена:</p>
+                <a href="{{ url_for('download_file', filename='вар1.pdf') }}" class="btn download-btn">Скачать вар1.pdf</a>
+            </div>
+
+            <div class="checklist-section">
+                <h2>Вторая часть</h2>
+                <p>Материалы для подготовки ко второй части экзамена:</p>
+                <a href="{{ url_for('download_file', filename='вар2.pdf') }}" class="btn download-btn">Скачать вар2.pdf</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

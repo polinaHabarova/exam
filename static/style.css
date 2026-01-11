@@ -1,0 +1,806 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);
+    min-height: 100vh;
+    padding: 20px;
+    color: #1565c0;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 30px 20px;
+}
+
+h1 {
+    text-align: center;
+    color: #0d47a1;
+    margin-bottom: 30px;
+    font-size: 2.8em;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.subtitle {
+    text-align: center;
+    color: #1976d2;
+    margin-bottom: 40px;
+    font-size: 1.2em;
+}
+
+/* Кнопки на главной */
+.buttons {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    flex-wrap: wrap;
+    margin-top: 50px;
+}
+
+.exam-btn {
+    padding: 30px 80px;
+    font-size: 2em;
+    background: linear-gradient(135deg, #1e88e5 0%, #0d47a1 100%);
+    color: white;
+    text-decoration: none;
+    border-radius: 20px;
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 10px 20px rgba(33, 150, 243, 0.3);
+    display: inline-block;
+    text-align: center;
+    font-weight: bold;
+}
+
+.exam-btn:hover {
+    transform: translateY(-10px) scale(1.05);
+    box-shadow: 0 15px 30px rgba(33, 150, 243, 0.4);
+}
+
+/* Кнопка назад */
+.back-btn {
+    display: inline-block;
+    padding: 12px 30px;
+    background: #42a5f5;
+    color: white;
+    text-decoration: none;
+    border-radius: 50px;
+    margin-bottom: 30px;
+    transition: all 0.3s ease;
+    border: 2px solid #1e88e5;
+    font-weight: bold;
+}
+
+.back-btn:hover {
+    background: #1e88e5;
+    transform: translateX(-5px);
+}
+
+/* Карточки предметов */
+.subjects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 25px;
+    margin-top: 30px;
+}
+
+.subject-card {
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 15px;
+    padding: 25px;
+    box-shadow: 0 8px 20px rgba(33, 150, 243, 0.1);
+    transition: all 0.3s ease;
+    border: 2px solid #bbdefb;
+}
+
+.subject-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 30px rgba(33, 150, 243, 0.2);
+}
+
+.subject-card h2 {
+    color: #0d47a1;
+    margin-bottom: 20px;
+    font-size: 1.5em;
+    text-align: center;
+    border-bottom: 2px solid #bbdefb;
+    padding-bottom: 15px;
+}
+
+.subject-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.subject-btn {
+    padding: 14px;
+    background: #e3f2fd;
+    color: #1565c0;
+    text-decoration: none;
+    border: 2px solid #90caf9;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-size: 1em;
+    font-weight: 500;
+}
+
+.subject-btn:hover {
+    background: linear-gradient(135deg, #42a5f5 0%, #1976d2 100%);
+    color: white;
+    transform: translateX(5px);
+    border-color: #42a5f5;
+}
+
+/* Страница чек-листов */
+.checklists-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    margin: 40px 0;
+}
+
+.checklist-section {
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 15px;
+    padding: 30px;
+    box-shadow: 0 8px 20px rgba(33, 150, 243, 0.1);
+    text-align: center;
+    border: 2px solid #bbdefb;
+}
+
+.checklist-section h2 {
+    color: #0d47a1;
+    margin-bottom: 20px;
+    font-size: 1.8em;
+}
+
+.checklist-section p {
+    color: #1976d2;
+    margin-bottom: 25px;
+    line-height: 1.6;
+}
+
+.download-btn {
+    display: inline-block;
+    padding: 15px 40px;
+    background: linear-gradient(135deg, #00b0ff 0%, #2979ff 100%);
+    color: white;
+    text-decoration: none;
+    border-radius: 10px;
+    font-weight: bold;
+    transition: all 0.3s ease;
+    border: none;
+    cursor: pointer;
+}
+
+.download-btn:hover {
+    background: linear-gradient(135deg, #0091ea 0%, #1a237e 100%);
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(66, 165, 245, 0.3);
+}
+
+/* Сетка времени */
+.time-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 25px;
+    margin: 40px 0;
+}
+
+.time-column {
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 15px;
+    padding: 25px;
+    box-shadow: 0 8px 20px rgba(33, 150, 243, 0.1);
+    text-align: center;
+    border: 2px solid #bbdefb;
+    transition: all 0.3s ease;
+}
+
+.time-column:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 30px rgba(33, 150, 243, 0.2);
+}
+
+.time-column h2 {
+    color: #0d47a1;
+    margin-bottom: 15px;
+    font-size: 1.8em;
+}
+
+.time-column p {
+    color: #1976d2;
+    margin-bottom: 20px;
+}
+
+.time-btn {
+    display: inline-block;
+    padding: 12px 30px;
+    background: linear-gradient(135deg, #42a5f5 0%, #2979ff 100%);
+    color: white;
+    text-decoration: none;
+    border-radius: 10px;
+    font-weight: bold;
+    transition: all 0.3s ease;
+    border: none;
+    cursor: pointer;
+    width: 100%;
+}
+
+.time-btn:hover {
+    background: linear-gradient(135deg, #1e88e5 0%, #0d47a1 100%);
+    transform: translateY(-3px);
+}
+
+/* Блок с советами */
+.advice {
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 15px;
+    padding: 25px;
+    margin-top: 40px;
+    box-shadow: 0 8px 20px rgba(33, 150, 243, 0.1);
+    border: 2px solid #bbdefb;
+}
+
+.advice h3 {
+    color: #0d47a1;
+    margin-bottom: 15px;
+    font-size: 1.4em;
+}
+
+.advice p {
+    color: #1976d2;
+    line-height: 1.6;
+}
+
+/* Адаптивность */
+@media (max-width: 768px) {
+    .buttons {
+        flex-direction: column;
+        align-items: center;
+        gap: 20px;
+    }
+
+    .exam-btn {
+        width: 100%;
+        max-width: 300px;
+        padding: 25px 20px;
+        font-size: 1.8em;
+    }
+
+    .subjects-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .time-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .checklists-container {
+        grid-template-columns: 1fr;
+    }
+
+    h1 {
+        font-size: 2.2em;
+    }
+}
+/* Стили для главной страницы */
+.main-container {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.header {
+    text-align: center;
+    margin-bottom: 50px;
+    padding: 40px 20px;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(225, 245, 254, 0.95) 100%);
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(33, 150, 243, 0.2);
+    border: 2px solid #bbdefb;
+}
+
+.header h1 {
+    color: #0d47a1;
+    font-size: 3em;
+    margin-bottom: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+}
+
+.header .subtitle {
+    color: #1976d2;
+    font-size: 1.4em;
+    font-weight: 300;
+    max-width: 800px;
+    margin: 0 auto;
+    line-height: 1.5;
+}
+
+/* Контейнер для больших кнопок */
+.main-buttons-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 50px;
+    margin: 40px 0 80px 0;
+    flex: 1;
+}
+
+.main-button-wrapper {
+    flex: 1;
+    min-width: 400px;
+    max-width: 550px;
+}
+
+/* Большие кнопки экзаменов */
+.main-exam-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    border-radius: 25px;
+    transition: all 0.4s ease;
+    color: white;
+    text-align: center;
+    height: 100%;
+    min-height: 400px;
+    padding: 40px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+    position: relative;
+    overflow: hidden;
+    border: 3px solid rgba(255, 255, 255, 0.2);
+}
+
+.main-exam-btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(45deg, transparent 30%, rgba(255, 255, 255, 0.15) 50%, transparent 70%);
+    transition: 0.6s;
+    transform: translateX(-100%);
+}
+
+.main-exam-btn:hover::before {
+    transform: translateX(100%);
+}
+
+.button-content {
+    position: relative;
+    z-index: 2;
+}
+
+.main-exam-btn i {
+    font-size: 5em;
+    margin-bottom: 30px;
+    filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.3));
+}
+
+.exam-title {
+    font-size: 4.5em;
+    font-weight: 900;
+    margin-bottom: 20px;
+    display: block;
+    text-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+    letter-spacing: 2px;
+}
+
+.exam-description {
+    font-size: 1.4em;
+    opacity: 0.95;
+    font-weight: 300;
+    line-height: 1.6;
+    max-width: 300px;
+    margin: 0 auto;
+}
+
+.ege-main-btn {
+    background: linear-gradient(135deg, #1e88e5 0%, #0d47a1 100%);
+}
+
+.oge-main-btn {
+    background: linear-gradient(135deg, #29b6f6 0%, #0288d1 100%);
+}
+
+.main-exam-btn:hover {
+    transform: translateY(-15px) scale(1.03);
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.3);
+}
+
+/* Особенности на главной странице */
+.features {
+    display: flex;
+    justify-content: space-around;
+    flex-wrap: wrap;
+    gap: 30px;
+    margin: 60px 0;
+    padding: 40px;
+    background: rgba(255, 255, 255, 0.9);
+    border-radius: 20px;
+    box-shadow: 0 10px 25px rgba(33, 150, 243, 0.15);
+    border: 2px solid #e1f5fe;
+}
+
+.feature {
+    flex: 1;
+    min-width: 250px;
+    text-align: center;
+    padding: 25px;
+}
+
+.feature i {
+    font-size: 3em;
+    color: #42a5f5;
+    margin-bottom: 20px;
+    background: #e3f2fd;
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 20px;
+}
+
+.feature h3 {
+    color: #0d47a1;
+    margin-bottom: 15px;
+    font-size: 1.5em;
+}
+
+.feature p {
+    color: #1976d2;
+    line-height: 1.5;
+}
+
+/* Футер главной страницы */
+.main-footer {
+    margin-top: auto;
+}
+
+.footer-info {
+    text-align: center;
+    padding: 30px;
+    color: #1976d2;
+    background: rgba(255, 255, 255, 0.9);
+    border-radius: 15px;
+    margin-top: 40px;
+    border: 2px solid #bbdefb;
+}
+
+.contact-info {
+    margin-top: 15px;
+    color: #42a5f5;
+}
+
+.contact-info i {
+    margin: 0 10px;
+}
+
+/* Анимация для кнопок */
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.02); }
+    100% { transform: scale(1); }
+}
+
+.main-exam-btn {
+    animation: pulse 4s infinite ease-in-out;
+}
+
+.main-exam-btn:hover {
+    animation: none;
+}
+
+/* Адаптивность для главной страницы */
+@media (max-width: 1024px) {
+    .main-buttons-container {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .main-button-wrapper {
+        min-width: 350px;
+        max-width: 500px;
+        width: 100%;
+    }
+
+    .main-exam-btn {
+        min-height: 350px;
+    }
+
+    .exam-title {
+        font-size: 4em;
+    }
+}
+
+@media (max-width: 768px) {
+    .header h1 {
+        font-size: 2.2em;
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .header .subtitle {
+        font-size: 1.2em;
+    }
+
+    .main-button-wrapper {
+        min-width: 300px;
+    }
+
+    .main-exam-btn {
+        min-height: 300px;
+        padding: 30px;
+    }
+
+    .exam-title {
+        font-size: 3.5em;
+    }
+
+    .exam-description {
+        font-size: 1.2em;
+    }
+
+    .main-exam-btn i {
+        font-size: 4em;
+    }
+
+    .features {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .feature {
+        min-width: 100%;
+    }
+}
+
+@media (max-width: 480px) {
+    .header h1 {
+        font-size: 1.8em;
+    }
+
+    .header .subtitle {
+        font-size: 1em;
+    }
+
+    .main-button-wrapper {
+        min-width: 280px;
+    }
+
+    .exam-title {
+        font-size: 3em;
+    }
+
+    .exam-description {
+        font-size: 1.1em;
+    }
+
+    .main-exam-btn {
+        min-height: 280px;
+    }
+}
+/* Основные стили из предыдущего ответа остаются */
+/* Добавьте эти новые стили для новых страниц */
+
+/* Контейнер прототипов */
+.prototypes-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    margin: 30px 0;
+}
+
+.prototype-section {
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 15px;
+    padding: 30px;
+    box-shadow: 0 8px 20px rgba(33, 150, 243, 0.1);
+    border: 2px solid #bbdefb;
+}
+
+.first-part {
+    border-left: 5px solid #4CAF50;
+}
+
+.second-part {
+    border-left: 5px solid #2196F3;
+}
+
+.section-header {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
+    padding-bottom: 15px;
+    border-bottom: 2px solid #e3f2fd;
+}
+
+.section-header h2 {
+    color: #0d47a1;
+    font-size: 1.8em;
+}
+
+.section-header i {
+    background: linear-gradient(135deg, #42a5f5 0%, #2979ff 100%);
+    color: white;
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.3em;
+    font-weight: bold;
+}
+
+.tasks-list {
+    margin: 20px 0;
+    padding: 15px;
+    background: #f5f5f5;
+    border-radius: 8px;
+}
+
+.tasks-list h3 {
+    color: #1976d2;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.tasks-list ul {
+    list-style-type: none;
+    padding-left: 0;
+}
+
+.tasks-list li {
+    padding: 8px 0;
+    padding-left: 25px;
+    position: relative;
+    color: #424242;
+    border-bottom: 1px dashed #bdbdbd;
+}
+
+.tasks-list li:last-child {
+    border-bottom: none;
+}
+
+.tasks-list li:before {
+    content: "•";
+    position: absolute;
+    left: 0;
+    color: #42a5f5;
+    font-size: 1.2em;
+}
+
+.action-buttons {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.action-btn {
+    flex: 1;
+    padding: 12px;
+    background: #42a5f5;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-weight: 500;
+}
+
+.action-btn:hover {
+    background: #1976d2;
+    transform: translateY(-2px);
+}
+
+/* Стили для страницы "Что делать если..." */
+.time-content {
+    text-align: center;
+}
+
+.plan-details {
+    text-align: left;
+    margin: 20px 0;
+    padding: 15px;
+    background: #f5f5f5;
+    border-radius: 8px;
+}
+
+.plan-details h4 {
+    color: #1976d2;
+    margin-bottom: 10px;
+}
+
+.plan-details ul {
+    list-style-type: none;
+    padding-left: 0;
+}
+
+.plan-details li {
+    padding: 6px 0;
+    padding-left: 20px;
+    position: relative;
+    color: #424242;
+}
+
+.plan-details li:before {
+    content: "✓";
+    position: absolute;
+    left: 0;
+    color: #4CAF50;
+}
+
+.recommendations {
+    margin-top: 20px;
+    padding: 15px;
+    background: #e8f5e9;
+    border-radius: 8px;
+    border-left: 4px solid #4CAF50;
+}
+
+.recommendations h4 {
+    color: #2e7d32;
+    margin-bottom: 10px;
+}
+
+.recommendations ul {
+    list-style-type: none;
+    padding-left: 0;
+}
+
+.recommendations li {
+    padding: 6px 0;
+    padding-left: 20px;
+    position: relative;
+    color: #424242;
+}
+
+.recommendations li:before {
+    content: "→";
+    position: absolute;
+    left: 0;
+    color: #4CAF50;
+}
+
+/* Адаптивность */
+@media (max-width: 768px) {
+    .prototypes-container {
+        grid-template-columns: 1fr;
+    }
+
+    .time-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .action-buttons {
+        flex-direction: column;
+    }
+
+    .theory-section .topic-list {
+        grid-template-columns: 1fr;
+    }
+}

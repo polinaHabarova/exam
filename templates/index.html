@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Подготовка к экзаменам</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container main-container">
+        <div class="header">
+            <h1><i class="fas fa-graduation-cap"></i> Платформа подготовки к экзаменам</h1>
+            <p class="subtitle">Выберите экзамен для начала подготовки к государственным испытаниям</p>
+        </div>
+
+        <div class="main-buttons-container">
+            <div class="main-button-wrapper">
+                <a href="{{ url_for('ege') }}" class="main-exam-btn ege-main-btn">
+                    <div class="button-content">
+                        <i class="fas fa-university"></i>
+                        <span class="exam-title">ЕГЭ</span>
+                        <p class="exam-description">Единый государственный экзамен<br>11 класс</p>
+                    </div>
+                </a>
+            </div>
+
+            <div class="main-button-wrapper">
+                <a href="{{ url_for('oge') }}" class="main-exam-btn oge-main-btn">
+                    <div class="button-content">
+                        <i class="fas fa-school"></i>
+                        <span class="exam-title">ОГЭ</span>
+                        <p class="exam-description">Основной государственный экзамен<br>9 класс</p>
+                    </div>
+                </a>
+            </div>
+        </div>
+
+        <div class="main-footer">
+            <div class="features">
+                <div class="feature">
+                    <i class="fas fa-book"></i>
+                    <h3>Теория</h3>
+                    <p>Полные теоретические материалы по всем предметам</p>
+                </div>
+                <div class="feature">
+                    <i class="fas fa-tasks"></i>
+                    <h3>Прототипы</h3>
+                    <p>Типовые задания первой и второй части</p>
+                </div>
+                <div class="feature">
+                    <i class="fas fa-calendar-alt"></i>
+                    <h3>Планы</h3>
+                    <p>Готовые планы подготовки на разные сроки</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

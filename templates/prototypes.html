@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Прототипы - {{ subject }} ({{ exam }})</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Стили для файлов скачивания */
+        .files-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+            margin: 25px 0;
+        }
+
+        .file-card {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            border: 2px solid #e0e0e0;
+            transition: transform 0.3s ease;
+        }
+
+        .file-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        .file-card.ege { border-left: 5px solid #2196F3; }
+        .file-card.oge { border-left: 5px solid #4CAF50; }
+        .file-card.math { border-top: 3px solid #FF9800; }
+        .file-card.russian { border-top: 3px solid #E91E63; }
+        .file-card.physics { border-top: 3px solid #9C27B0; }
+        .file-card.informatics { border-top: 3px solid #00BCD4; }
+
+        .file-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #f5f5f5;
+        }
+
+        .file-header i {
+            font-size: 1.5em;
+        }
+
+        .file-header i.math-icon { color: #FF9800; }
+        .file-header i.russian-icon { color: #E91E63; }
+        .file-header i.physics-icon { color: #9C27B0; }
+        .file-header i.informatics-icon { color: #00BCD4; }
+
+        .file-header h4 {
+            margin: 0;
+            color: #333;
+            font-size: 1.1em;
+        }
+
+        .file-description {
+            color: #666;
+            font-size: 0.9em;
+            margin-bottom: 15px;
+            line-height: 1.5;
+        }
+
+        .file-download-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 20px;
+            background: #2196F3;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            width: 100%;
+            justify-content: center;
+            text-align: center;
+        }
+
+        .file-download-btn:hover {
+            background: #1976D2;
+            transform: translateY(-2px);
+        }
+
+        .file-download-btn.oge-btn {
+            background: #4CAF50;
+        }
+
+        .file-download-btn.oge-btn:hover {
+            background: #388E3C;
+        }
+
+        .exam-badge {
+            display: inline-block;
+            padding: 3px 8px;
+            border-radius: 12px;
+            font-size: 0.75em;
+            font-weight: bold;
+            margin-left: 8px;
+        }
+
+        .ege-badge {
+            background: #2196F3;
+            color: white;
+        }
+
+        .oge-badge {
+            background: #4CAF50;
+            color: white;
+        }
+
+        .part-badge {
+            display: inline-block;
+            padding: 2px 6px;
+            background: #757575;
+            color: white;
+            border-radius: 4px;
+            font-size: 0.7em;
+            margin-left: 5px;
+        }
+
+        .part-1 { background: #4CAF50; }
+        .part-2 { background: #FF9800; }
+
+        /* Стили для списка заданий */
+        .tasks-overview {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+            border: 1px solid #e0e0e0;
+        }
+
+        .tasks-overview h3 {
+            color: #333;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #e0e0e0;
+        }
+
+        .tasks-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 15px;
+        }
+
+        .task-category {
+            background: white;
+            padding: 15px;
+            border-radius: 6px;
+            border-left: 4px solid #2196F3;
+        }
+
+        .task-category h4 {
+            color: #2196F3;
+            margin: 0 0 10px 0;
+            font-size: 1em;
+        }
+
+        .task-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .task-list li {
+            padding: 5px 0;
+            padding-left: 15px;
+            position: relative;
+            color: #555;
+            font-size: 0.9em;
+        }
+
+        .task-list li:before {
+            content: "•";
+            position: absolute;
+            left: 0;
+            color: #2196F3;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1><i class="fas fa-tasks"></i> Прототипы заданий</h1>
+            <p class="subtitle">{{ subject }} ({{ exam }}) - Скачайте материалы для подготовки</p>
+        </div>
+
+        <a href="javascript:history.back()" class="btn back-btn">
+            <i class="fas fa-arrow-left"></i> Назад к предметам
+        </a>
+
+        <!-- Общая информация о заданиях -->
+        <div class="tasks-overview">
+            <h3><i class="fas fa-info-circle"></i> Обзор заданий {{ exam }}</h3>
+            <div class="tasks-grid">
+                {% if subject == 'Профильная математика' or subject == 'Математика' %}
+                <div class="task-category">
+                    <h4>Алгебра</h4>
+                    <ul class="task-list">
+                        <li>Уравнения и неравенства</li>
+                        <li>Функции и графики</li>
+                        <li>Производная и её применение</li>
+                        <li>Прогрессии</li>
+                    </ul>
+                </div>
+                <div class="task-category">
+                    <h4>Геометрия</h4>
+                    <ul class="task-list">
+                        <li>Планиметрия</li>
+                        <li>Стереометрия</li>
+                        <li>Тригонометрия</li>
+                        <li>Координаты и векторы</li>
+                    </ul>
+                </div>
+                <div class="task-category">
+                    <h4>Теория вероятностей</h4>
+                    <ul class="task-list">
+                        <li>Комбинаторика</li>
+                        <li>Вероятность событий</li>
+                        <li>Статистика</li>
+                    </ul>
+                </div>
+                {% elif subject == 'Русский язык' %}
+                <div class="task-category">
+                    <h4>Орфография</h4>
+                    <ul class="task-list">
+                        <li>Правописание корней</li>
+                        <li>Правописание приставок</li>
+                        <li>Правописание суффиксов</li>
+                        <li>Н/НН в разных частях речи</li>
+                    </ul>
+                </div>
+                <div class="task-category">
+                    <h4>Пунктуация</h4>
+                    <ul class="task-list">
+                        <li>Запятые в сложном предложении</li>
+                        <li>Тире, двоеточие</li>
+                        <li>Знаки препинания при ОЧП</li>
+                        <li>Вводные слова и конструкции</li>
+                    </ul>
+                </div>
+                <div class="task-category">
+                    <h4>Речеведение</h4>
+                    <ul class="task-list">
+                        <li>Стили и типы речи</li>
+                        <li>Выразительные средства</li>
+                        <li>Нормы русского языка</li>
+                        <li>Сочинение (27 задание ЕГЭ)</li>
+                    </ul>
+                </div>
+                {% elif subject == 'Физика' %}
+                <div class="task-category">
+                    <h4>Механика</h4>
+                    <ul class="task-list">
+                        <li>Кинематика</li>
+                        <li>Динамика</li>
+                        <li>Статика</li>
+                        <li>Законы сохранения</li>
+                    </ul>
+                </div>
+                <div class="task-category">
+                    <h4>Молекулярная физика</h4>
+                    <ul class="task-list">
+                        <li>Термодинамика</li>
+                        <li>МКТ</li>
+                        <li>Уравнение состояния</li>
+                        <li>Фазовые переходы</li>
+                    </ul>
+                </div>
+                <div class="task-category">
+                    <h4>Электродинамика</h4>
+                    <ul class="task-list">
+                        <li>Электростатика</li>
+                        <li>Постоянный ток</li>
+                        <li>Магнетизм</li>
+                        <li>Электромагнитные колебания</li>
+                    </ul>
+                </div>
+                {% elif subject == 'Информатика' %}
+                <div class="task-category">
+                    <h4>Теоретические основы</h4>
+                    <ul class="task-list">
+                        <li>Системы счисления</li>
+                        <li>Кодирование информации</li>
+                        <li>Моделирование</li>
+                        <li>Логические выражения</li>
+                    </ul>
+                </div>
+                <div class="task-category">
+                    <h4>Алгоритмизация</h4>
+                    <ul class="task-list">
+                        <li>Алгоритмы и блок-схемы</li>
+                        <li>Сложность алгоритмов</li>
+                        <li>Рекурсия</li>
+                        <li>Сортировка и поиск</li>
+                    </ul>
+                </div>
+                <div class="task-category">
+                    <h4>Программирование</h4>
+                    <ul class="task-list">
+                        <li>Основы программирования</li>
+                        <li>Работа с массивами</li>
+                        <li>Файлы и строки</li>
+                        <li>Динамическое программирование</li>
+                    </ul>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+
+        <!-- Файлы для скачивания -->
+        <h2><i class="fas fa-download"></i> Файлы для скачивания</h2>
+
+        <div class="files-container">
+            {% if exam == 'ЕГЭ' %}
+                <!-- ЕГЭ Профильная математика -->
+                {% if subject == 'Профильная математика' %}
+                <div class="file-card ege math">
+                    <div class="file-header">
+                        <i class="fas fa-calculator math-icon"></i>
+                        <h4>Первая часть <span class="exam-badge ege-badge">ЕГЭ</span></h4>
+                    </div>
+                    <p class="file-description">Прототипы заданий 1-12 (базовые задания с кратким ответом)</p>
+                    <a href="{{ url_for('download_file', filename='м1.pdf') }}" class="file-download-btn">
+                        <i class="fas fa-download"></i> Скачать м1.pdf
+                    </a>
+                </div>
+
+                <div class="file-card ege math">
+                    <div class="file-header">
+                        <i class="fas fa-calculator math-icon"></i>
+                        <h4>Вторая часть <span class="exam-badge ege-badge">ЕГЭ</span></h4>
+                    </div>
+                    <p class="file-description">Прототипы заданий 13-19 (задания повышенной сложности)</p>
+                    <a href="{{ url_for('download_file', filename='м2.pdf') }}" class="file-download-btn">
+                        <i class="fas fa-download"></i> Скачать м2.pdf
+                    </a>
+                </div>
+                {% endif %}
+
+                <!-- ЕГЭ Русский язык -->
+                {% if subject == 'Русский язык' %}
+                <div class="file-card ege russian">
+                    <div class="file-header">
+                        <i class="fas fa-language russian-icon"></i>
+                        <h4>Первая часть <span class="exam-badge ege-badge">ЕГЭ</span></h4>
+                    </div>
+                    <p class="file-description">Прототипы заданий 1-26 (тестовая часть)</p>
+                    <a href="{{ url_for('download_file', filename='р1.pdf') }}" class="file-download-btn">
+                        <i class="fas fa-download"></i> Скачать р1.pdf
+                    </a>
+                </div>
+
+                <div class="file-card ege russian">
+                    <div class="file-header">
+                        <i class="fas fa-language russian-icon"></i>
+                        <h4>Вторая часть <span class="exam-badge ege-badge">ЕГЭ</span></h4>
+                    </div>
+                    <p class="file-description">Темы для сочинения (задание 27)</p>
+                    <a href="{{ url_for('download_file', filename='р2.pdf') }}" class="file-download-btn">
+                        <i class="fas fa-download"></i> Скачать р2.pdf
+                    </a>
+                </div>
+                {% endif %}
+
+                <!-- ЕГЭ Физика -->
+                {% if subject == 'Физика' %}
+                <div class="file-card ege physics">
+                    <div class="file-header">
+                        <i class="fas fa-atom physics-icon"></i>
+                        <h4>Первая часть <span class="exam-badge ege-badge">ЕГЭ</span></h4>
+                    </div>
+                    <p class="file-description">Прототипы заданий 1-20 (тестовая часть)</p>
+                    <a href="{{ url_for('download_file', filename='ф1.pdf') }}" class="file-download-btn">
+                        <i class="fas fa-download"></i> Скачать ф1.pdf
+                    </a>
+                </div>
+
+                <div class="file-card ege physics">
+                    <div class="file-header">
+                        <i class="fas fa-atom physics-icon"></i>
+                        <h4>Вторая часть <span class="exam-badge ege-badge">ЕГЭ</span></h4>
+                    </div>
+                    <p class="file-description">Прототипы заданий 21-26 (расчетные задачи)</p>
+                    <a href="{{ url_for('download_file', filename='ф2.pdf') }}" class="file-download-btn">
+                        <i class="fas fa-download"></i> Скачать ф2.pdf
+                    </a>
+                </div>
+                {% endif %}
+
+                <!-- ЕГЭ Информатика -->
+                {% if subject == 'Информатика' %}
+                <div class="file-card ege informatics">
+                    <div class="file-header">
+                        <i class="fas fa-laptop-code informatics-icon"></i>
+                        <h4>Все задания <span class="exam-badge ege-badge">ЕГЭ</span></h4>
+                    </div>
+                    <p class="file-description">Прототипы заданий 1-27 (полный комплект)</p>
+                    <a href="{{ url_for('download_file', filename='и.pdf') }}" class="file-download-btn">
+                        <i class="fas fa-download"></i> Скачать и.pdf
+                    </a>
+                </div>
+                {% endif %}
+
+            {% else %} <!-- ОГЭ -->
+
+                <!-- ОГЭ Математика -->
+                {% if subject == 'Математика' %}
+                <div class="file-card oge math">
+                    <div class="file-header">
+                        <i class="fas fa-calculator math-icon"></i>
+                        <h4>Первая часть <span class="exam-badge oge-badge">ОГЭ</span></h4>
+                    </div>
+                    <p class="file-description">Прототипы заданий 1-19 </p>
+                    <a href="{{ url_for('download_file', filename='мо1.pdf') }}" class="file-download-btn oge-btn">
+                        <i class="fas fa-download"></i> Скачать мо1.pdf
+                    </a>
+                </div>
+
+                <div class="file-card oge math">
+                    <div class="file-header">
+                        <i class="fas fa-calculator math-icon"></i>
+                        <h4>Вторая часть <span class="exam-badge oge-badge">ОГЭ</span></h4>
+                    </div>
+                    <p class="file-description">Прототипы заданий 20-25</p>
+                    <a href="{{ url_for('download_file', filename='мо2.pdf') }}" class="file-download-btn oge-btn">
+                        <i class="fas fa-download"></i> Скачать мо2.pdf
+                    </a>
+                </div>
+                {% endif %}
+
+                <!-- ОГЭ Русский язык -->
+                {% if subject == 'Русский язык' %}
+                <div class="file-card oge russian">
+                    <div class="file-header">
+                        <i class="fas fa-language russian-icon"></i>
+                        <h4>Первая часть <span class="exam-badge oge-badge">ОГЭ</span></h4>
+                    </div>
+                    <p class="file-description">Прототипы заданий 2-12 </p>
+                    <a href="{{ url_for('download_file', filename='ро1.pdf') }}" class="file-download-btn oge-btn">
+                        <i class="fas fa-download"></i> Скачать ро1.pdf
+                    </a>
+                </div>
+
+                <div class="file-card oge russian">
+                    <div class="file-header">
+                        <i class="fas fa-language russian-icon"></i>
+                        <h4>Вторая часть <span class="exam-badge oge-badge">ОГЭ</span></h4>
+                    </div>
+                    <p class="file-description">Прототипы заданий 10-13</p>
+                    <a href="{{ url_for('download_file', filename='ро2.pdf') }}" class="file-download-btn oge-btn">
+                        <i class="fas fa-download"></i> Скачать ро2.pdf
+                    </a>
+                </div>
+                {% endif %}
+
+                <!-- ОГЭ Информатика -->
+                {% if subject == 'Информатика' %}
+                <div class="file-card oge informatics">
+                    <div class="file-header">
+                        <i class="fas fa-laptop-code informatics-icon"></i>
+                        <h4>Все задания <span class="exam-badge oge-badge">ОГЭ</span></h4>
+                    </div>
+                    <p class="file-description">Прототипы заданий 1-16 (полный комплект)</p>
+                    <a href="{{ url_for('download_file', filename='ио.pdf') }}" class="file-download-btn oge-btn">
+                        <i class="fas fa-download"></i> Скачать ио.pdf
+                    </a>
+                </div>
+                {% endif %}
+
+                <!-- ОГЭ Физика -->
+                {% if subject == 'Физика' %}
+                <div class="file-card oge physics">
+                    <div class="file-header">
+                        <i class="fas fa-atom physics-icon"></i>
+                        <h4>Все задания <span class="exam-badge oge-badge">ОГЭ</span></h4>
+                    </div>
+                    <p class="file-description">Прототипы заданий 1-26 (полный комплект)</p>
+                    <a href="{{ url_for('download_file', filename='фо.pdf') }}" class="file-download-btn oge-btn">
+                        <i class="fas fa-download"></i> Скачать фо.pdf
+                    </a>
+                </div>
+                {% endif %}
+
+            {% endif %}
+        </div>
+
+        <!-- Советы -->
+        <div class="tips">
+            <h3><i class="fas fa-lightbulb"></i> Как использовать прототипы:</h3>
+            <ul>
+                <li>Скачайте нужные файлы для своего предмета и экзамена</li>
+                <li>Решайте задания в условиях, приближенных к экзаменационным</li>
+                <li>Засекайте время на выполнение каждого задания</li>
+                <li>Анализируйте ошибки и делайте работу над ними</li>
+                <li>Регулярно повторяйте пройденный материал</li>
+
+                {% if subject == 'Русский язык' and exam == 'ЕГЭ' %}
+                <li>Для подготовки к сочинению (задание 27) используйте файл р2.pdf с 63 темами</li>
+                {% endif %}
+
+                {% if subject == 'Информатика' %}
+                <li>Для информатики скачайте единый файл со всеми заданиями</li>
+                {% endif %}
+
+                {% if exam == 'ОГЭ' and subject == 'Физика' or subject == 'Информатика' %}
+                <li>Для ОГЭ по {{ subject }} доступен единый файл со всеми заданиями</li>
+                {% endif %}
+            </ul>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,1648 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Теория по {{ subject }} ({{ exam }})</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Стили для теории */
+        .theory-container {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            margin: 20px 0;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            border: 1px solid #e0e0e0;
+        }
+
+        .theory-section {
+            margin-bottom: 40px;
+            padding-bottom: 30px;
+            border-bottom: 2px solid #f5f5f5;
+        }
+
+        .theory-section:last-child {
+            border-bottom: none;
+        }
+
+        .section-title {
+            color: #1976D2;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #2196F3;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .section-title i {
+            color: #2196F3;
+            font-size: 1.3em;
+        }
+
+        .subsection {
+            margin: 25px 0;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            border-left: 4px solid #2196F3;
+        }
+
+        .subsection h4 {
+            color: #1565C0;
+            margin-bottom: 15px;
+            font-size: 1.2em;
+        }
+
+        /* Формулы */
+        .formula-box {
+            background: #e3f2fd;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+            border: 1px solid #bbdefb;
+            font-family: 'Courier New', monospace;
+            font-size: 1.1em;
+        }
+
+        .formula {
+            color: #0D47A1;
+            font-weight: bold;
+            margin: 5px 0;
+            padding: 8px;
+            background: white;
+            border-radius: 5px;
+            border-left: 4px solid #2196F3;
+        }
+
+        /* Таблицы */
+        .theory-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .theory-table th {
+            background: linear-gradient(135deg, #2196F3 0%, #1976D2 100%);
+            color: white;
+            padding: 12px;
+            text-align: left;
+            font-weight: 500;
+        }
+
+        .theory-table td {
+            padding: 12px;
+            border: 1px solid #e0e0e0;
+        }
+
+        .theory-table tr:nth-child(even) {
+            background: #f8f9fa;
+        }
+
+        .theory-table tr:hover {
+            background: #e3f2fd;
+        }
+
+        /* Списки */
+        .theory-list {
+            list-style-type: none;
+            padding-left: 0;
+        }
+
+        .theory-list li {
+            padding: 10px 0;
+            padding-left: 35px;
+            position: relative;
+            margin: 5px 0;
+            border-bottom: 1px dashed #e0e0e0;
+        }
+
+        .theory-list li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #4CAF50;
+            font-weight: bold;
+            width: 25px;
+            height: 25px;
+            background: #E8F5E9;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Определения */
+        .definition {
+            background: #FFF3E0;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 8px;
+            border-left: 4px solid #FF9800;
+        }
+
+        .definition-title {
+            color: #EF6C00;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        /* Примеры */
+        .example {
+            background: #F3E5F5;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 8px;
+            border-left: 4px solid #9C27B0;
+        }
+
+        .example-title {
+            color: #7B1FA2;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        /* Темическая подсветка */
+        .topic-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+
+        .topic-card {
+            background: #F5F5F5;
+            padding: 20px;
+            border-radius: 10px;
+            transition: transform 0.3s ease;
+            border: 1px solid #E0E0E0;
+        }
+
+        .topic-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .topic-card h5 {
+            color: #1976D2;
+            margin-bottom: 10px;
+            font-size: 1.1em;
+        }
+
+        /* Навигация по теории */
+        .theory-nav {
+            position: sticky;
+            top: 20px;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            margin-bottom: 30px;
+        }
+
+        .theory-nav h4 {
+            color: #1976D2;
+            margin-bottom: 15px;
+        }
+
+        .nav-links {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .nav-links li {
+            margin: 8px 0;
+        }
+
+        .nav-links a {
+            color: #424242;
+            text-decoration: none;
+            padding: 5px 10px;
+            border-radius: 5px;
+            display: block;
+            transition: all 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            background: #E3F2FD;
+            color: #1976D2;
+            padding-left: 15px;
+        }
+
+        /* Бейдж для уровня сложности */
+        .exam-badge {
+            display: inline-block;
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-size: 0.8em;
+            font-weight: bold;
+            margin-left: 10px;
+        }
+
+        .ege-badge {
+            background: #ff4081;
+            color: white;
+        }
+
+        .oge-badge {
+            background: #4CAF50;
+            color: white;
+        }
+
+        /* Адаптивность */
+        @media (max-width: 768px) {
+            .topic-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .theory-container {
+                padding: 15px;
+            }
+
+            .theory-table {
+                font-size: 0.9em;
+            }
+
+            .formula {
+                font-size: 0.9em;
+                overflow-x: auto;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1><i class="fas fa-book"></i> Теория по {{ subject }}</h1>
+            <p class="subtitle">{{ exam }} - Полный теоретический материал для подготовки</p>
+            <div class="exam-indicator">
+                {% if exam == 'ЕГЭ' %}
+                <span class="exam-badge ege-badge">ЕГЭ уровень</span>
+                {% else %}
+                <span class="exam-badge oge-badge">ОГЭ уровень</span>
+                {% endif %}
+            </div>
+        </div>
+
+        <a href="javascript:history.back()" class="btn back-btn">
+            <i class="fas fa-arrow-left"></i> Назад к предметам
+        </a>
+
+        <!-- Навигация по теории -->
+        <div class="theory-nav">
+            <h4><i class="fas fa-list"></i> Содержание:</h4>
+            <ul class="nav-links">
+                {% if subject == 'Профильная математика' or subject == 'Математика' %}
+                    {% if exam == 'ЕГЭ' %}
+                    <li><a href="#algebra">Алгебра и начала анализа</a></li>
+                    <li><a href="#functions">Функции и их свойства</a></li>
+                    <li><a href="#geometry">Геометрия (планиметрия и стереометрия)</a></li>
+                    <li><a href="#trigonometry">Тригонометрия</a></li>
+                    <li><a href="#probability">Теория вероятностей и статистика</a></li>
+                    <li><a href="#calculus">Производная и интеграл</a></li>
+                    {% else %}
+                    <li><a href="#algebra">Алгебра</a></li>
+                    <li><a href="#functions">Функции</a></li>
+                    <li><a href="#geometry">Геометрия</a></li>
+                    <li><a href="#numbers">Действительные числа</a></li>
+                    <li><a href="#equations">Уравнения и неравенства</a></li>
+                    <li><a href="#probability">Элементы комбинаторики</a></li>
+                    {% endif %}
+
+                {% elif subject == 'Русский язык' %}
+                    {% if exam == 'ЕГЭ' %}
+                    <li><a href="#spelling">Орфография</a></li>
+                    <li><a href="#punctuation">Пунктуация</a></li>
+                    <li><a href="#vocabulary">Лексика и фразеология</a></li>
+                    <li><a href="#grammar">Грамматика</a></li>
+                    <li><a href="#stylistics">Стилистика</a></li>
+                    <li><a href="#composition">Сочинение (задание 27)</a></li>
+                    {% else %}
+                    <li><a href="#spelling">Орфография</a></li>
+                    <li><a href="#punctuation">Пунктуация</a></li>
+                    <li><a href="#grammar">Грамматика</a></li>
+                    <li><a href="#speech">Развитие речи</a></li>
+                    <li><a href="#text">Работа с текстом</a></li>
+                    <li><a href="#essay">Изложение и сочинение</a></li>
+                    {% endif %}
+
+                {% elif subject == 'Физика' %}
+                    {% if exam == 'ЕГЭ' %}
+                    <li><a href="#mechanics">Механика</a></li>
+                    <li><a href="#thermodynamics">Молекулярная физика и термодинамика</a></li>
+                    <li><a href="#electrodynamics">Электродинамика</a></li>
+                    <li><a href="#optics">Оптика</a></li>
+                    <li><a href="#quantum">Квантовая физика</a></li>
+                    <li><a href="#formulas">Основные формулы</a></li>
+                    {% else %}
+                    <li><a href="#mechanics">Механические явления</a></li>
+                    <li><a href="#thermal">Тепловые явления</a></li>
+                    <li><a href="#electric">Электромагнитные явления</a></li>
+                    <li><a href="#quantum">Квантовые явления</a></li>
+                    <li><a href="#methods">Методы научного познания</a></li>
+                    <li><a href="#formulas">Основные формулы ОГЭ</a></li>
+                    {% endif %}
+
+                {% elif subject == 'Информатика' %}
+                    {% if exam == 'ЕГЭ' %}
+                    <li><a href="#systems">Системы счисления</a></li>
+                    <li><a href="#coding">Кодирование информации</a></li>
+                    <li><a href="#logic">Математическая логика</a></li>
+                    <li><a href="#algorithms">Алгоритмизация и программирование</a></li>
+                    <li><a href="#databases">Базы данных</a></li>
+                    <li><a href="#networks">Компьютерные сети</a></li>
+                    {% else %}
+                    <li><a href="#systems">Системы счисления</a></li>
+                    <li><a href="#coding">Кодирование информации</a></li>
+                    <li><a href="#logic">Логика и алгоритмы</a></li>
+                    <li><a href="#programming">Основы программирования</a></li>
+                    <li><a href="#models">Информационные модели</a></li>
+                    <li><a href="#files">Файловая система</a></li>
+                    {% endif %}
+                {% endif %}
+            </ul>
+        </div>
+
+        <div class="theory-container">
+            <!-- МАТЕМАТИКА -->
+            {% if subject == 'Профильная математика' or subject == 'Математика' %}
+
+                {% if exam == 'ЕГЭ' %}
+                <!-- ЕГЭ МАТЕМАТИКА -->
+                <div class="theory-section" id="algebra">
+                    <h2 class="section-title"><i class="fas fa-square-root-alt"></i> Алгебра и начала анализа</h2>
+
+                    <div class="subsection">
+                        <h4>Степени и корни <span class="exam-badge ege-badge">ЕГЭ</span></h4>
+                        <div class="formula-box">
+                            <div class="formula">a^m × a^n = a^(m+n)</div>
+                            <div class="formula">(a^m)^n = a^(m×n)</div>
+                            <div class="formula">a^(m/n) = ⁿ√(aᵐ)</div>
+                            <div class="formula">√(a²) = |a|</div>
+                        </div>
+                    </div>
+
+                    <div class="subsection">
+                        <h4>Логарифмы <span class="exam-badge ege-badge">ЕГЭ</span></h4>
+                        <div class="definition">
+                            <div class="definition-title">Определение:</div>
+                            logₐb = x ⇔ aˣ = b, где a > 0, a ≠ 1, b > 0
+                        </div>
+                        <div class="formula-box">
+                            <div class="formula">logₐ(xy) = logₐx + logₐy</div>
+                            <div class="formula">logₐ(xᵖ) = p × logₐx</div>
+                            <div class="formula">logₐb = log_c b / log_c a (формула перехода)</div>
+                            <div class="formula">a^{logₐb} = b (основное логарифмическое тождество)</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="theory-section" id="calculus">
+                    <h2 class="section-title"><i class="fas fa-infinity"></i> Производная и интеграл <span class="exam-badge ege-badge">ЕГЭ</span></h2>
+
+                    <div class="subsection">
+                        <h4>Производная</h4>
+                        <table class="theory-table">
+                            <tr>
+                                <th>Функция</th>
+                                <th>Производная</th>
+                            </tr>
+                            <tr>
+                                <td>xⁿ</td>
+                                <td>nxⁿ⁻¹</td>
+                            </tr>
+                            <tr>
+                                <td>sin x</td>
+                                <td>cos x</td>
+                            </tr>
+                            <tr>
+                                <td>cos x</td>
+                                <td>-sin x</td>
+                            </tr>
+                            <tr>
+                                <td>eˣ</td>
+                                <td>eˣ</td>
+                            </tr>
+                            <tr>
+                                <td>ln x</td>
+                                <td>1/x</td>
+                            </tr>
+                            <tr>
+                                <td>f(g(x))</td>
+                                <td>f'(g(x)) × g'(x) (правило цепи)</td>
+                            </tr>
+                        </table>
+                    </div>
+
+                    <div class="subsection">
+                        <h4>Интеграл</h4>
+                        <div class="formula-box">
+                            <div class="formula">∫ xⁿ dx = xⁿ⁺¹/(n+1) + C (n ≠ -1)</div>
+                            <div class="formula">∫ 1/x dx = ln|x| + C</div>
+                            <div class="formula">∫ eˣ dx = eˣ + C</div>
+                            <div class="formula">∫ sin x dx = -cos x + C</div>
+                            <div class="formula">∫ cos x dx = sin x + C</div>
+                            <div class="formula">∫ₐᵇ f(x) dx = F(b) - F(a) (формула Ньютона-Лейбница)</div>
+                        </div>
+                    </div>
+                </div>
+
+                {% else %}
+                <!-- ОГЭ МАТЕМАТИКА -->
+                <div class="theory-section" id="algebra">
+                    <h2 class="section-title"><i class="fas fa-square-root-alt"></i> Алгебра <span class="exam-badge oge-badge">ОГЭ</span></h2>
+
+                    <div class="subsection">
+                        <h4>Степени и корни</h4>
+                        <div class="formula-box">
+                            <div class="formula">a^m × a^n = a^(m+n)</div>
+                            <div class="formula">(a^m)^n = a^(m×n)</div>
+                            <div class="formula">(ab)^n = a^n × b^n</div>
+                            <div class="formula">√(ab) = √a × √b (a ≥ 0, b ≥ 0)</div>
+                            <div class="formula">√(a/b) = √a / √b (a ≥ 0, b > 0)</div>
+                        </div>
+                    </div>
+
+                    <div class="subsection">
+                        <h4>Квадратные уравнения</h4>
+                        <div class="formula-box">
+                            <div class="formula">ax² + bx + c = 0</div>
+                            <div class="formula">D = b² - 4ac</div>
+                            <div class="formula">x₁,₂ = (-b ± √D) / (2a)</div>
+                            <div class="formula">Теорема Виета: x₁ + x₂ = -b/a, x₁ × x₂ = c/a</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="theory-section" id="numbers">
+                    <h2 class="section-title"><i class="fas fa-sort-numeric-up"></i> Действительные числа <span class="exam-badge oge-badge">ОГЭ</span></h2>
+
+                    <div class="subsection">
+                        <h4>Множества чисел</h4>
+                        <table class="theory-table">
+                            <tr>
+                                <th>Множество</th>
+                                <th>Обозначение</th>
+                                <th>Примеры</th>
+                            </tr>
+                            <tr>
+                                <td>Натуральные</td>
+                                <td>ℕ</td>
+                                <td>1, 2, 3, 4, ...</td>
+                            </tr>
+                            <tr>
+                                <td>Целые</td>
+                                <td>ℤ</td>
+                                <td>..., -2, -1, 0, 1, 2, ...</td>
+                            </tr>
+                            <tr>
+                                <td>Рациональные</td>
+                                <td>ℚ</td>
+                                <td>1/2, 0.75, -3, 4.333...</td>
+                            </tr>
+                            <tr>
+                                <td>Иррациональные</td>
+                                <td>𝕀</td>
+                                <td>√2, π, e</td>
+                            </tr>
+                            <tr>
+                                <td>Действительные</td>
+                                <td>ℝ</td>
+                                <td>Все вышеперечисленные</td>
+                            </tr>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="theory-section" id="equations">
+                    <h2 class="section-title"><i class="fas fa-equals"></i> Уравнения и неравенства <span class="exam-badge oge-badge">ОГЭ</span></h2>
+
+                    <div class="subsection">
+                        <h4>Линейные уравнения</h4>
+                        <div class="formula-box">
+                            <div class="formula">ax + b = 0</div>
+                            <div class="formula">x = -b/a (при a ≠ 0)</div>
+                        </div>
+                    </div>
+
+                    <div class="subsection">
+                        <h4>Линейные неравенства</h4>
+                        <div class="formula-box">
+                            <div class="formula">ax + b > 0</div>
+                            <div class="formula">ax + b < 0</div>
+                            <div class="formula">ax + b ≥ 0</div>
+                            <div class="formula">ax + b ≤ 0</div>
+                            <div class="formula">При умножении/делении на отрицательное число знак неравенства меняется</div>
+                        </div>
+                    </div>
+                </div>
+
+                {% endif %}
+
+                <!-- ОБЩИЕ РАЗДЕЛЫ ДЛЯ ОГЭ И ЕГЭ -->
+                <div class="theory-section" id="geometry">
+                    <h2 class="section-title"><i class="fas fa-shapes"></i> Геометрия
+                        {% if exam == 'ЕГЭ' %}
+                        <span class="exam-badge ege-badge">ЕГЭ</span>
+                        {% else %}
+                        <span class="exam-badge oge-badge">ОГЭ</span>
+                        {% endif %}
+                    </h2>
+
+                    <div class="subsection">
+                        <h4>Планиметрия</h4>
+                        <table class="theory-table">
+                            <tr>
+                                <th>Фигура</th>
+                                <th>Площадь</th>
+                                <th>Другие формулы</th>
+                            </tr>
+                            <tr>
+                                <td>Треугольник</td>
+                                <td>S = ½ × a × h</td>
+                                <td>{% if exam == 'ЕГЭ' %}S = √(p(p-a)(p-b)(p-c)){% else %}S = ab/2 (прямоугольный){% endif %}</td>
+                            </tr>
+                            <tr>
+                                <td>Прямоугольник</td>
+                                <td>S = a × b</td>
+                                <td>P = 2(a + b)</td>
+                            </tr>
+                            <tr>
+                                <td>Окружность</td>
+                                <td>S = πR²</td>
+                                <td>C = 2πR</td>
+                            </tr>
+                        </table>
+                    </div>
+
+                    {% if exam == 'ЕГЭ' %}
+                    <div class="subsection">
+                        <h4>Стереометрия <span class="exam-badge ege-badge">ЕГЭ</span></h4>
+                        <table class="theory-table">
+                            <tr>
+                                <th>Фигура</th>
+                                <th>Объем</th>
+                                <th>Площадь поверхности</th>
+                            </tr>
+                            <tr>
+                                <td>Призма</td>
+                                <td>V = Sосн × h</td>
+                                <td>Sполн = 2Sосн + Sбок</td>
+                            </tr>
+                            <tr>
+                                <td>Пирамида</td>
+                                <td>V = ⅓ × Sосн × h</td>
+                                <td>Sполн = Sосн + Sбок</td>
+                            </tr>
+                            <tr>
+                                <td>Шар</td>
+                                <td>V = ⁴/₃ × πR³</td>
+                                <td>S = 4πR²</td>
+                            </tr>
+                        </table>
+                    </div>
+                    {% endif %}
+                </div>
+
+                <div class="theory-section" id="functions">
+                    <h2 class="section-title"><i class="fas fa-chart-line"></i> Функции
+                        {% if exam == 'ЕГЭ' %}
+                        <span class="exam-badge ege-badge">ЕГЭ</span>
+                        {% else %}
+                        <span class="exam-badge oge-badge">ОГЭ</span>
+                        {% endif %}
+                    </h2>
+
+                    <div class="topic-grid">
+                        <div class="topic-card">
+                            <h5>Линейная функция</h5>
+                            <p>y = kx + b</p>
+                            <p>График - прямая</p>
+                            <p>k - угловой коэффициент</p>
+                        </div>
+
+                        <div class="topic-card">
+                            <h5>Квадратичная функция</h5>
+                            <p>y = ax² + bx + c</p>
+                            <p>График - парабола</p>
+                            <p>Вершина: x₀ = -b/(2a)</p>
+                        </div>
+
+                        {% if exam == 'ЕГЭ' %}
+                        <div class="topic-card">
+                            <h5>Показательная функция</h5>
+                            <p>y = aˣ, a > 0, a ≠ 1</p>
+                            <p>D(y) = ℝ, E(y) = (0, +∞)</p>
+                        </div>
+
+                        <div class="topic-card">
+                            <h5>Логарифмическая функция</h5>
+                            <p>y = logₐx</p>
+                            <p>D(y) = (0, +∞), E(y) = ℝ</p>
+                        </div>
+                        {% else %}
+                        <div class="topic-card">
+                            <h5>Обратная пропорциональность</h5>
+                            <p>y = k/x</p>
+                            <p>График - гипербола</p>
+                            <p>k ≠ 0</p>
+                        </div>
+
+                        <div class="topic-card">
+                            <h5>Функция y = √x</h5>
+                            <p>D(y) = [0, +∞)</p>
+                            <p>E(y) = [0, +∞)</p>
+                            <p>График - ветвь параболы</p>
+                        </div>
+                        {% endif %}
+                    </div>
+                </div>
+
+                <div class="theory-section" id="probability">
+                    <h2 class="section-title">
+                        {% if exam == 'ЕГЭ' %}
+                        <i class="fas fa-dice"></i> Теория вероятностей и статистика
+                        <span class="exam-badge ege-badge">ЕГЭ</span>
+                        {% else %}
+                        <i class="fas fa-chart-pie"></i> Элементы комбинаторики
+                        <span class="exam-badge oge-badge">ОГЭ</span>
+                        {% endif %}
+                    </h2>
+
+                    {% if exam == 'ЕГЭ' %}
+                    <div class="subsection">
+                        <h4>Основные формулы вероятности</h4>
+                        <div class="formula-box">
+                            <div class="formula">P(A) = m/n (классическая вероятность)</div>
+                            <div class="formula">P(A∪B) = P(A) + P(B) - P(A∩B)</div>
+                            <div class="formula">P(A∩B) = P(A) × P(B|A)</div>
+                        </div>
+                    </div>
+
+                    <div class="subsection">
+                        <h4>Формула Бернулли <span class="exam-badge ege-badge">ЕГЭ</span></h4>
+                        <div class="formula-box">
+                            <div class="formula">Pₙ(k) = Cₙᵏ × pᵏ × (1-p)ⁿ⁻ᵏ</div>
+                            <div class="formula">n - количество испытаний</div>
+                            <div class="formula">k - количество успехов</div>
+                            <div class="formula">p - вероятность успеха в одном испытании</div>
+                        </div>
+                    </div>
+                    {% endif %}
+
+                    <div class="subsection">
+                        <h4>Комбинаторика</h4>
+                        <table class="theory-table">
+                            <tr>
+                                <th>Концепция</th>
+                                <th>Формула</th>
+                                <th>Описание</th>
+                            </tr>
+                            <tr>
+                                <td>Перестановки</td>
+                                <td>Pₙ = n!</td>
+                                <td>n различных элементов</td>
+                            </tr>
+                            <tr>
+                                <td>Размещения</td>
+                                <td>Aₙᵏ = n!/(n-k)!</td>
+                                <td>k элементов из n, порядок важен</td>
+                            </tr>
+                            <tr>
+                                <td>Сочетания</td>
+                                <td>Cₙᵏ = n!/(k!(n-k)!)</td>
+                                <td>k элементов из n, порядок не важен</td>
+                            </tr>
+                        </table>
+                    </div>
+                </div>
+
+            <!-- РУССКИЙ ЯЗЫК -->
+            {% elif subject == 'Русский язык' %}
+
+                {% if exam == 'ЕГЭ' %}
+                <!-- ЕГЭ РУССКИЙ ЯЗЫК -->
+                <div class="theory-section" id="composition">
+                    <h2 class="section-title"><i class="fas fa-edit"></i> Сочинение (задание 27) <span class="exam-badge ege-badge">ЕГЭ</span></h2>
+
+                    <div class="subsection">
+                        <h4>Структура сочинения ЕГЭ</h4>
+                        <ul class="theory-list">
+                            <li><strong>Введение (1-2 предложения)</strong> - подводка к проблеме</li>
+                            <li><strong>Формулировка проблемы</strong> - чётко сформулировать</li>
+                            <li><strong>Комментарий к проблеме</strong> - 2 примера-иллюстрации</li>
+                            <li><strong>Позиция автора</strong> - что думает автор</li>
+                            <li><strong>Собственная позиция</strong> - согласие/несогласие</li>
+                            <li><strong>Аргументация</strong> - 2 аргумента (1 литературный)</li>
+                            <li><strong>Заключение</strong> - вывод, обобщение</li>
+                        </ul>
+                    </div>
+
+                    <div class="subsection">
+                        <h4>Критерии оценивания ЕГЭ</h4>
+                        <table class="theory-table">
+                            <tr>
+                                <th>Критерий</th>
+                                <th>Максимум баллов</th>
+                            </tr>
+                            <tr>
+                                <td>К1 - Формулировка проблемы</td>
+                                <td>1</td>
+                            </tr>
+                            <tr>
+                                <td>К2 - Комментарий</td>
+                                <td>5</td>
+                            </tr>
+                            <tr>
+                                <td>К3 - Позиция автора</td>
+                                <td>1</td>
+                            </tr>
+                            <tr>
+                                <td>К4 - Отношение к позиции автора</td>
+                                <td>1</td>
+                            </tr>
+                            <tr>
+                                <td>К5 - Смысловая цельность</td>
+                                <td>2</td>
+                            </tr>
+                            <tr>
+                                <td>К6 - Точность и выразительность</td>
+                                <td>2</td>
+                            </tr>
+                            <tr>
+                                <td>К7-К12 - Грамотность</td>
+                                <td>11</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Итого</strong></td>
+                                <td><strong>24 первичных балла</strong></td>
+                            </tr>
+                        </table>
+                    </div>
+
+                {% else %}
+                <!-- ОГЭ РУССКИЙ ЯЗЫК -->
+                <div class="theory-section" id="essay">
+                    <h2 class="section-title"><i class="fas fa-pen"></i> Изложение и сочинение <span class="exam-badge oge-badge">ОГЭ</span></h2>
+
+                    <div class="subsection">
+                        <h4>Сжатое изложение</h4>
+                        <div class="definition">
+                            <div class="definition-title">Требования:</div>
+                            <ul class="theory-list">
+                                <li>Передать главное содержание текста</li>
+                                <li>Использовать приемы компрессии (сжатия)</li>
+                                <li>Сохранить микротемы исходного текста</li>
+                                <li>Объем: 70+ слов</li>
+                            </ul>
+                        </div>
+
+                        <div class="definition">
+                            <div class="definition-title">Приемы сжатия:</div>
+                            <p>1. Исключение (повторов, подробностей)</p>
+                            <p>2. Обобщение (замена однородных членов обобщающим словом)</p>
+                            <p>3. Упрощение (замена сложных конструкций простыми)</p>
+                        </div>
+                    </div>
+
+                    <div class="subsection">
+                        <h4>Сочинение-рассуждение (9.1, 9.2, 9.3)</h4>
+                        <table class="theory-table">
+                            <tr>
+                                <th>Тип</th>
+                                <th>Требования</th>
+                                <th>Объем</th>
+                            </tr>
+                            <tr>
+                                <td>9.1 - Лингвистическое</td>
+                                <td>Объяснить смысл цитаты о языке</td>
+                                <td>70+ слов</td>
+                            </tr>
+                            <tr>
+                                <td>9.2 - По тексту</td>
+                                <td>Объяснить смысл фрагмента текста</td>
+                                <td>70+ слов</td>
+                            </tr>
+                            <tr>
+                                <td>9.3 - Толкование понятия</td>
+                                <td>Объяснить значение слова-понятия</td>
+                                <td>70+ слов</td>
+                            </tr>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="theory-section" id="text">
+                    <h2 class="section-title"><i class="fas fa-file-alt"></i> Работа с текстом <span class="exam-badge oge-badge">ОГЭ</span></h2>
+
+                    <div class="subsection">
+                        <h4>Анализ текста</h4>
+                        <div class="topic-grid">
+                            <div class="topic-card">
+                                <h5>Тема текста</h5>
+                                <p>О чем текст?</p>
+                                <p>Что описывается?</p>
+                                <p>Какой вопрос рассматривается?</p>
+                            </div>
+
+                            <div class="topic-card">
+                                <h5>Основная мысль</h5>
+                                <p>Что хотел сказать автор?</p>
+                                <p>Какую идею проводит?</p>
+                                <p>К какому выводу приходит?</p>
+                            </div>
+
+                            <div class="topic-card">
+                                <h5>Стиль речи</h5>
+                                <p>Художественный</p>
+                                <p>Публицистический</p>
+                                <p>Научный</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="theory-section" id="speech">
+                    <h2 class="section-title"><i class="fas fa-comment"></i> Развитие речи <span class="exam-badge oge-badge">ОГЭ</span></h2>
+
+                    <div class="subsection">
+                        <h4>Средства связи предложений</h4>
+                        <table class="theory-table">
+                            <tr>
+                                <th>Тип связи</th>
+                                <th>Средства</th>
+                                <th>Пример</th>
+                            </tr>
+                            <tr>
+                                <td>Лексические</td>
+                                <td>Повтор слова, синонимы, антонимы</td>
+                                <td>Лес был темный. <strong>Этот лес</strong> казался таинственным.</td>
+                            </tr>
+                            <tr>
+                                <td>Морфологические</td>
+                                <td>Местоимения, наречия, союзы</td>
+                                <td>Мы пришли к реке. <strong>Она</strong> была спокойной.</td>
+                            </tr>
+                            <tr>
+                                <td>Синтаксические</td>
+                                <td>Порядок слов, вводные слова</td>
+                                <td>Во-первых, нужно понять задачу. Во-вторых, решить ее.</td>
+                            </tr>
+                        </table>
+                    </div>
+                </div>
+
+                {% endif %}
+
+                <!-- ОБЩИЕ РАЗДЕЛЫ ДЛЯ ОГЭ И ЕГЭ -->
+                <div class="theory-section" id="spelling">
+                    <h2 class="section-title"><i class="fas fa-spell-check"></i> Орфография
+                        {% if exam == 'ЕГЭ' %}
+                        <span class="exam-badge ege-badge">ЕГЭ</span>
+                        {% else %}
+                        <span class="exam-badge oge-badge">ОГЭ</span>
+                        {% endif %}
+                    </h2>
+
+                    <div class="subsection">
+                        <h4>Правописание приставок</h4>
+                        <div class="definition">
+                            <div class="definition-title">Приставки на З-/С-:</div>
+                            <ul class="theory-list">
+                                <li><strong>без-, воз-, из-, раз-, через-, чрез-</strong> - пишутся с З перед гласными и звонкими согласными</li>
+                                <li><strong>бес-, вос-, ис-, рас-, черес-, через-</strong> - пишутся с С перед глухими согласными</li>
+                            </ul>
+                        </div>
+
+                        <div class="example">
+                            <div class="example-title">Примеры:</div>
+                            <p><strong>без</strong>звучный, <strong>без</strong>граничный, <strong>бес</strong>полезный, <strong>бес</strong>пощадный</p>
+                        </div>
+                    </div>
+
+                    <div class="subsection">
+                        <h4>Н/НН в разных частях речи</h4>
+                        <table class="theory-table">
+                            <tr>
+                                <th>Случай</th>
+                                <th>Пример</th>
+                                <th>Правило</th>
+                            </tr>
+                            <tr>
+                                <td>Прилагательные</td>
+                                <td>деревянный, оловянный, стеклянный</td>
+                                <td>Всегда НН</td>
+                            </tr>
+                            <tr>
+                                <td>Причастия</td>
+                                <td>крашеный пол, крашенный мастером пол</td>
+                                <td>Н - без приставки и зависимого слова</td>
+                            </tr>
+                            <tr>
+                                <td>Наречия</td>
+                                <td>взволнованно говорить</td>
+                                <td>Столько Н, сколько в слове, от которого образовано</td>
+                            </tr>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="theory-section" id="punctuation">
+                    <h2 class="section-title"><i class="fas fa-comma"></i> Пунктуация
+                        {% if exam == 'ЕГЭ' %}
+                        <span class="exam-badge ege-badge">ЕГЭ</span>
+                        {% else %}
+                        <span class="exam-badge oge-badge">ОГЭ</span>
+                        {% endif %}
+                    </h2>
+
+                    <div class="subsection">
+                        <h4>Запятые в сложном предложении</h4>
+                        <div class="definition">
+                            <div class="definition-title">Сложносочиненное предложение:</div>
+                            Запятая ставится между частями, соединенными союзами:
+                            и, а, но, да, или, либо, то...то, не то...не то
+                        </div>
+
+                        <div class="example">
+                            <div class="example-title">Пример:</div>
+                            <p>Солнце село, <strong>и</strong> на землю спустилась прохлада.</p>
+                        </div>
+                    </div>
+
+                    <div class="subsection">
+                        <h4>Тире и двоеточие</h4>
+                        <table class="theory-table">
+                            <tr>
+                                <th>Знак</th>
+                                <th>Случай</th>
+                                <th>Пример</th>
+                            </tr>
+                            <tr>
+                                <td>Тире</td>
+                                <td>Между подлежащим и сказуемым</td>
+                                <td>Москва - столица России</td>
+                            </tr>
+                            <tr>
+                                <td>Двоеточие</td>
+                                <td>Перед перечислением</td>
+                                <td>На столе лежало: книга, тетрадь и ручка</td>
+                            </tr>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="theory-section" id="grammar">
+                    <h2 class="section-title"><i class="fas fa-language"></i> Грамматика
+                        {% if exam == 'ЕГЭ' %}
+                        <span class="exam-badge ege-badge">ЕГЭ</span>
+                        {% else %}
+                        <span class="exam-badge oge-badge">ОГЭ</span>
+                        {% endif %}
+                    </h2>
+
+                    <div class="subsection">
+                        <h4>Части речи</h4>
+                        <div class="topic-grid">
+                            <div class="topic-card">
+                                <h5>Самостоятельные</h5>
+                                <p>Существительное</p>
+                                <p>Прилагательное</p>
+                                <p>Глагол</p>
+                                <p>Наречие</p>
+                            </div>
+
+                            <div class="topic-card">
+                                <h5>Служебные</h5>
+                                <p>Предлог</p>
+                                <p>Союз</p>
+                                <p>Частица</p>
+                            </div>
+
+                            <div class="topic-card">
+                                <h5>Особые</h5>
+                                <p>Междометие</p>
+                                <p>Звукоподражание</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            <!-- ФИЗИКА -->
+            {% elif subject == 'Физика' %}
+
+                {% if exam == 'ЕГЭ' %}
+                <!-- ЕГЭ ФИЗИКА -->
+                <div class="theory-section" id="quantum">
+                    <h2 class="section-title"><i class="fas fa-atom"></i> Квантовая физика <span class="exam-badge ege-badge">ЕГЭ</span></h2>
+
+                    <div class="subsection">
+                        <h4>Фотоэффект</h4>
+                        <div class="formula-box">
+                            <div class="formula">Уравнение Эйнштейна: hν = Aвых + Eк max</div>
+                            <div class="formula">Aвых - работа выхода</div>
+                            <div class="formula">Eк max = eUз</div>
+                            <div class="formula">Красная граница: νmin = Aвых/h</div>
+                            <div class="formula">h = 6,63×10⁻³⁴ Дж·с - постоянная Планка</div>
+                        </div>
+                    </div>
+
+                    <div class="subsection">
+                        <h4>Атомная физика</h4>
+                        <div class="formula-box">
+                            <div class="formula">Энергия электрона в атоме водорода: Eₙ = -13,6/n² эВ</div>
+                            <div class="formula">Длина волны в серии Бальмера: 1/λ = R(1/2² - 1/n²)</div>
+                            <div class="formula">R = 1,097×10⁷ м⁻¹ - постоянная Ридберга</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="theory-section" id="calculus">
+                    <h2 class="section-title"><i class="fas fa-calculator"></i> Математические методы в физике <span class="exam-badge ege-badge">ЕГЭ</span></h2>
+
+                    <div class="subsection">
+                        <h4>Дифференцирование и интегрирование</h4>
+                        <div class="formula-box">
+                            <div class="formula">Скорость: v(t) = ds/dt</div>
+                            <div class="formula">Ускорение: a(t) = dv/dt = d²s/dt²</div>
+                            <div class="formula">Перемещение: s = ∫v(t)dt</div>
+                            <div class="formula">Работа: A = ∫F(x)dx</div>
+                        </div>
+                    </div>
+                </div>
+
+                {% else %}
+                <!-- ОГЭ ФИЗИКА -->
+                <div class="theory-section" id="methods">
+                    <h2 class="section-title"><i class="fas fa-flask"></i> Методы научного познания <span class="exam-badge oge-badge">ОГЭ</span></h2>
+
+                    <div class="subsection">
+                        <h4>Экспериментальные методы</h4>
+                        <table class="theory-table">
+                            <tr>
+                                <th>Метод</th>
+                                <th>Описание</th>
+                                <th>Пример</th>
+                            </tr>
+                            <tr>
+                                <td>Наблюдение</td>
+                                <td>Целенаправленное изучение явления без вмешательства</td>
+                                <td>Наблюдение за движением планет</td>
+                            </tr>
+                            <tr>
+                                <td>Эксперимент</td>
+                                <td>Изучение явления в контролируемых условиях</td>
+                                <td>Измерение ускорения свободного падения</td>
+                            </tr>
+                            <tr>
+                                <td>Измерение</td>
+                                <td>Определение числового значения физической величины</td>
+                                <td>Измерение длины, массы, времени</td>
+                            </tr>
+                        </table>
+                    </div>
+
+                    <div class="subsection">
+                        <h4>Погрешности измерений</h4>
+                        <div class="formula-box">
+                            <div class="formula">Абсолютная погрешность: Δx = |x - xист|</div>
+                            <div class="formula">Относительная погрешность: δ = (Δx/x) × 100%</div>
+                            <div class="formula">Цена деления прибора: ЦД = (x₂ - x₁)/n</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="theory-section" id="formulas">
+                    <h2 class="section-title"><i class="fas fa-ruler"></i> Основные формулы ОГЭ <span class="exam-badge oge-badge">ОГЭ</span></h2>
+
+                    <div class="subsection">
+                        <h4>Механика</h4>
+                        <div class="formula-box">
+                            <div class="formula">Скорость: v = s/t</div>
+                            <div class="formula">Плотность: ρ = m/V</div>
+                            <div class="formula">Сила тяжести: Fтяж = mg</div>
+                            <div class="formula">Давление: p = F/S</div>
+                            <div class="formula">Давление жидкости: p = ρgh</div>
+                            <div class="formula">Работа: A = Fs</div>
+                            <div class="formula">Мощность: P = A/t</div>
+                            <div class="formula">КПД: η = (Aполез/Aзатр) × 100%</div>
+                        </div>
+                    </div>
+
+                    <div class="subsection">
+                        <h4>Тепловые явления</h4>
+                        <div class="formula-box">
+                            <div class="formula">Количество теплоты: Q = cmΔt</div>
+                            <div class="formula">Удельная теплота сгорания: Q = qm</div>
+                            <div class="formula">Удельная теплота плавления: Q = λm</div>
+                            <div class="formula">Удельная теплота парообразования: Q = Lm</div>
+                        </div>
+                    </div>
+                </div>
+
+                {% endif %}
+
+                <!-- ОБЩИЕ РАЗДЕЛЫ ДЛЯ ОГЭ И ЕГЭ -->
+                <div class="theory-section" id="mechanics">
+                    <h2 class="section-title"><i class="fas fa-weight"></i>
+                        {% if exam == 'ЕГЭ' %}
+                        Механика
+                        <span class="exam-badge ege-badge">ЕГЭ</span>
+                        {% else %}
+                        Механические явления
+                        <span class="exam-badge oge-badge">ОГЭ</span>
+                        {% endif %}
+                    </h2>
+
+                    <div class="subsection">
+                        <h4>Кинематика</h4>
+                        <div class="formula-box">
+                            <div class="formula">Скорость: v = s/t</div>
+                            <div class="formula">Средняя скорость: vср = sвесь/tвесь</div>
+                            {% if exam == 'ЕГЭ' %}
+                            <div class="formula">Ускорение: a = (v - v₀)/t</div>
+                            <div class="formula">Равноускоренное движение: s = v₀t + at²/2</div>
+                            <div class="formula">Движение по окружности: v = ωR, aцс = v²/R</div>
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    <div class="subsection">
+                        <h4>Динамика</h4>
+                        <div class="formula-box">
+                            <div class="formula">Второй закон Ньютона: F = ma</div>
+                            <div class="formula">Сила тяжести: Fтяж = mg</div>
+                            <div class="formula">Сила упругости: Fупр = kx</div>
+                            <div class="formula">Сила трения: Fтр = μN</div>
+                            {% if exam == 'ЕГЭ' %}
+                            <div class="formula">Закон всемирного тяготения: F = G × (m₁m₂)/r²</div>
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    {% if exam == 'ЕГЭ' %}
+                    <div class="subsection">
+                        <h4>Статика и гидростатика <span class="exam-badge ege-badge">ЕГЭ</span></h4>
+                        <div class="formula-box">
+                            <div class="formula">Условие равновесия: ΣF = 0, ΣM = 0</div>
+                            <div class="formula">Давление: p = F/S</div>
+                            <div class="formula">Закон Архимеда: Fа = ρgV</div>
+                        </div>
+                    </div>
+                    {% endif %}
+                </div>
+
+                <div class="theory-section" id="electric">
+                    <h2 class="section-title"><i class="fas fa-bolt"></i>
+                        {% if exam == 'ЕГЭ' %}
+                        Электродинамика
+                        <span class="exam-badge ege-badge">ЕГЭ</span>
+                        {% else %}
+                        Электромагнитные явления
+                        <span class="exam-badge oge-badge">ОГЭ</span>
+                        {% endif %}
+                    </h2>
+
+                    <div class="subsection">
+                        <h4>Постоянный ток</h4>
+                        <table class="theory-table">
+                            <tr>
+                                <th>Закон/Понятие</th>
+                                <th>Формула</th>
+                                <th>Применение</th>
+                            </tr>
+                            <tr>
+                                <td>Закон Ома для участка</td>
+                                <td>I = U/R</td>
+                                <td>Любой участок цепи</td>
+                            </tr>
+                            {% if exam == 'ЕГЭ' %}
+                            <tr>
+                                <td>Закон Ома для полной цепи</td>
+                                <td>I = ε/(R + r)</td>
+                                <td>Цепь с источником</td>
+                            </tr>
+                            {% endif %}
+                            <tr>
+                                <td>Последовательное соединение</td>
+                                <td>R = R₁ + R₂ + ...</td>
+                                <td>I одинаково, U суммируется</td>
+                            </tr>
+                            <tr>
+                                <td>Параллельное соединение</td>
+                                <td>1/R = 1/R₁ + 1/R₂ + ...</td>
+                                <td>U одинаково, I суммируется</td>
+                            </tr>
+                            <tr>
+                                <td>Работа тока</td>
+                                <td>A = IUt</td>
+                                <td>Джоули</td>
+                            </tr>
+                            <tr>
+                                <td>Мощность тока</td>
+                                <td>P = IU</td>
+                                <td>Ватты</td>
+                            </tr>
+                        </table>
+                    </div>
+                </div>
+
+            <!-- ИНФОРМАТИКА -->
+            {% elif subject == 'Информатика' %}
+
+                {% if exam == 'ЕГЭ' %}
+                <!-- ЕГЭ ИНФОРМАТИКА -->
+                <div class="theory-section" id="databases">
+                    <h2 class="section-title"><i class="fas fa-database"></i> Базы данных <span class="exam-badge ege-badge">ЕГЭ</span></h2>
+
+                    <div class="subsection">
+                        <h4>Реляционные базы данных</h4>
+                        <table class="theory-table">
+                            <tr>
+                                <th>Понятие</th>
+                                <th>Описание</th>
+                                <th>Пример</th>
+                            </tr>
+                            <tr>
+                                <td>Таблица (отношение)</td>
+                                <td>Основная структура для хранения данных</td>
+                                <td>Таблица "Студенты"</td>
+                            </tr>
+                            <tr>
+                                <td>Запись (кортеж)</td>
+                                <td>Строка таблицы</td>
+                                <td>Данные одного студента</td>
+                            </tr>
+                            <tr>
+                                <td>Поле (атрибут)</td>
+                                <td>Столбец таблицы</td>
+                                <td>Фамилия, Имя, Группа</td>
+                            </tr>
+                            <tr>
+                                <td>Ключ</td>
+                                <td>Уникальный идентификатор записи</td>
+                                <td>ID студента</td>
+                            </tr>
+                            <tr>
+                                <td>Связь</td>
+                                <td>Отношение между таблицами</td>
+                                <td>Студент → Оценки</td>
+                            </tr>
+                        </table>
+                    </div>
+
+                    <div class="subsection">
+                        <h4>Язык SQL</h4>
+                        <div class="formula-box">
+                            <div class="formula">SELECT * FROM таблица WHERE условие</div>
+                            <div class="formula">SELECT поле1, поле2 FROM таблица</div>
+                            <div class="formula">INSERT INTO таблица VALUES (значения)</div>
+                            <div class="formula">UPDATE таблица SET поле=значение WHERE условие</div>
+                            <div class="formula">DELETE FROM таблица WHERE условие</div>
+                        </div>
+                    </div>
+                </div>
+
+                {% else %}
+                <!-- ОГЭ ИНФОРМАТИКА -->
+                <div class="theory-section" id="models">
+                    <h2 class="section-title"><i class="fas fa-project-diagram"></i> Информационные модели <span class="exam-badge oge-badge">ОГЭ</span></h2>
+
+                    <div class="subsection">
+                        <h4>Типы моделей</h4>
+                        <div class="topic-grid">
+                            <div class="topic-card">
+                                <h5>Материальные</h5>
+                                <p>Физические объекты</p>
+                                <p>Макеты зданий</p>
+                                <p>Глобус</p>
+                            </div>
+
+                            <div class="topic-card">
+                                <h5>Информационные</h5>
+                                <p>Описания объектов</p>
+                                <p>Формулы</p>
+                                <p>Графики</p>
+                            </div>
+
+                            <div class="topic-card">
+                                <h5>Знаковые</h5>
+                                <p>Математические формулы</p>
+                                <p>Химические уравнения</p>
+                                <p>Ноты</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="subsection">
+                        <h4>Формы представления моделей</h4>
+                        <table class="theory-table">
+                            <tr>
+                                <th>Форма</th>
+                                <th>Пример</th>
+                                <th>Преимущества</th>
+                            </tr>
+                            <tr>
+                                <td>Табличная</td>
+                                <td>Расписание уроков</td>
+                                <td>Наглядность, простота</td>
+                            </tr>
+                            <tr>
+                                <td>Графическая</td>
+                                <td>Схема метро</td>
+                                <td>Визуальность</td>
+                            </tr>
+                            <tr>
+                                <td>Иерархическая</td>
+                                <td>Файловая система</td>
+                                <td>Структурированность</td>
+                            </tr>
+                            <tr>
+                                <td>Сетевая</td>
+                                <td>Интернет</td>
+                                <td>Гибкость связей</td>
+                            </tr>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="theory-section" id="files">
+                    <h2 class="section-title"><i class="fas fa-folder"></i> Файловая система <span class="exam-badge oge-badge">ОГЭ</span></h2>
+
+                    <div class="subsection">
+                        <h4>Основные понятия</h4>
+                        <div class="definition">
+                            <div class="definition-title">Файл</div>
+                            Именованная область данных на носителе информации
+                        </div>
+
+                        <div class="definition">
+                            <div class="definition-title">Папка (каталог)</div>
+                            Контейнер для хранения файлов и других папок
+                        </div>
+
+                        <div class="definition">
+                            <div class="definition-title">Путь к файлу</div>
+                            Последовательность папок от корневой до файла
+                        </div>
+                    </div>
+
+                    <div class="subsection">
+                        <h4>Типы файлов</h4>
+                        <table class="theory-table">
+                            <tr>
+                                <th>Тип</th>
+                                <th>Расширение</th>
+                                <th>Пример</th>
+                            </tr>
+                            <tr>
+                                <td>Текстовый</td>
+                                <td>.txt, .doc, .pdf</td>
+                                <td>Документы, книги</td>
+                            </tr>
+                            <tr>
+                                <td>Графический</td>
+                                <td>.jpg, .png, .gif</td>
+                                <td>Фотографии, рисунки</td>
+                            </tr>
+                            <tr>
+                                <td>Аудио</td>
+                                <td>.mp3, .wav</td>
+                                <td>Музыка, звуки</td>
+                            </tr>
+                            <tr>
+                                <td>Видео</td>
+                                <td>.mp4, .avi</td>
+                                <td>Фильмы, ролики</td>
+                            </tr>
+                            <tr>
+                                <td>Архив</td>
+                                <td>.zip, .rar</td>
+                                <td>Сжатые файлы</td>
+                            </tr>
+                        </table>
+                    </div>
+                </div>
+
+                {% endif %}
+
+                <!-- ОБЩИЕ РАЗДЕЛЫ ДЛЯ ОГЭ И ЕГЭ -->
+                <div class="theory-section" id="systems">
+                    <h2 class="section-title"><i class="fas fa-binary"></i> Системы счисления
+                        {% if exam == 'ЕГЭ' %}
+                        <span class="exam-badge ege-badge">ЕГЭ</span>
+                        {% else %}
+                        <span class="exam-badge oge-badge">ОГЭ</span>
+                        {% endif %}
+                    </h2>
+
+                    <div class="subsection">
+                        <h4>Основные системы</h4>
+                        <table class="theory-table">
+                            <tr>
+                                <th>Система</th>
+                                <th>Основание</th>
+                                <th>Алфавит</th>
+                                <th>Пример</th>
+                            </tr>
+                            <tr>
+                                <td>Двоичная</td>
+                                <td>2</td>
+                                <td>0, 1</td>
+                                <td>1011₂</td>
+                            </tr>
+                            <tr>
+                                <td>Восьмеричная</td>
+                                <td>8</td>
+                                <td>0-7</td>
+                                <td>73₈</td>
+                            </tr>
+                            <tr>
+                                <td>Десятичная</td>
+                                <td>10</td>
+                                <td>0-9</td>
+                                <td>123₁₀</td>
+                            </tr>
+                            <tr>
+                                <td>Шестнадцатеричная</td>
+                                <td>16</td>
+                                <td>0-9, A-F</td>
+                                <td>1A3₁₆</td>
+                            </tr>
+                        </table>
+                    </div>
+
+                    <div class="subsection">
+                        <h4>Перевод между системами</h4>
+                        <div class="formula-box">
+                            <div class="formula">Из любой в десятичную: (abc)ₙ = a×n² + b×n¹ + c×n⁰</div>
+                            <div class="formula">Пример: 1011₂ = 1×2³ + 0×2² + 1×2¹ + 1×2⁰ = 8+0+2+1 = 11₁₀</div>
+                            <div class="formula">Из десятичной в любую: деление на основание системы</div>
+                            <div class="formula">Двоичная ↔ Восьмеричная: по 3 цифры (триады)</div>
+                            <div class="formula">Двоичная ↔ Шестнадцатеричная: по 4 цифры (тетрады)</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="theory-section" id="coding">
+                    <h2 class="section-title"><i class="fas fa-code"></i> Кодирование информации
+                        {% if exam == 'ЕГЭ' %}
+                        <span class="exam-badge ege-badge">ЕГЭ</span>
+                        {% else %}
+                        <span class="exam-badge oge-badge">ОГЭ</span>
+                        {% endif %}
+                    </h2>
+
+                    <div class="subsection">
+                        <h4>Единицы измерения</h4>
+                        <table class="theory-table">
+                            <tr>
+                                <th>Единица</th>
+                                <th>Сокращение</th>
+                                <th>Значение</th>
+                            </tr>
+                            <tr>
+                                <td>Бит</td>
+                                <td>b</td>
+                                <td>0 или 1</td>
+                            </tr>
+                            <tr>
+                                <td>Байт</td>
+                                <td>B</td>
+                                <td>8 бит</td>
+                            </tr>
+                            <tr>
+                                <td>Килобайт</td>
+                                <td>KB</td>
+                                <td>1024 байта</td>
+                            </tr>
+                            <tr>
+                                <td>Мегабайт</td>
+                                <td>MB</td>
+                                <td>1024 KB</td>
+                            </tr>
+                        </table>
+                    </div>
+
+                    <div class="subsection">
+                        <h4>Формулы</h4>
+                        <div class="formula-box">
+                            <div class="formula">Информационный вес символа: N = 2^i</div>
+                            <div class="formula">N - мощность алфавита, i - информационный вес</div>
+                            <div class="formula">Информационный объем: I = K × i</div>
+                            <div class="formula">K - количество символов</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="theory-section" id="programming">
+                    <h2 class="section-title"><i class="fas fa-laptop-code"></i> Основы программирования
+                        {% if exam == 'ЕГЭ' %}
+                        <span class="exam-badge ege-badge">ЕГЭ</span>
+                        {% else %}
+                        <span class="exam-badge oge-badge">ОГЭ</span>
+                        {% endif %}
+                    </h2>
+
+                    <div class="subsection">
+                        <h4>Управляющие конструкции</h4>
+                        <div class="formula-box">
+                            <p><strong>Условный оператор:</strong></p>
+                            <div class="formula">if условие: <br>    действие1 <br>else: <br>    действие2</div>
+
+                            <p><strong>Цикл for:</strong></p>
+                            <div class="formula">for i in range(n): <br>    действие</div>
+
+                            <p><strong>Цикл while:</strong></p>
+                            <div class="formula">while условие: <br>    действие</div>
+                        </div>
+                    </div>
+
+                    {% if exam == 'ЕГЭ' %}
+                    <div class="subsection">
+                        <h4>Структуры данных <span class="exam-badge ege-badge">ЕГЭ</span></h4>
+                        <table class="theory-table">
+                            <tr>
+                                <th>Структура</th>
+                                <th>Описание</th>
+                                <th>Основные операции</th>
+                            </tr>
+                            <tr>
+                                <td>Стек</td>
+                                <td>LIFO (Last In First Out)</td>
+                                <td>Push (добавить), Pop (удалить)</td>
+                            </tr>
+                            <tr>
+                                <td>Очередь</td>
+                                <td>FIFO (First In First Out)</td>
+                                <td>Enqueue (добавить), Dequeue (удалить)</td>
+                            </tr>
+                        </table>
+                    </div>
+                    {% endif %}
+                </div>
+
+            {% endif %}
+        </div>
+
+        <!-- Советы по изучению -->
+        <div class="tips">
+            <h3><i class="fas fa-lightbulb"></i> Как эффективно изучать теорию для {{ exam }}:</h3>
+            <ul class="theory-list">
+                <li>Изучайте теорию систематически, по разделам</li>
+                <li>После каждого раздела решайте практические задачи</li>
+                <li>Составляйте шпаргалки с основными формулами</li>
+                <li>Повторяйте материал через 1 день, 3 дня и неделю</li>
+                <li>Объясняйте материал другу - это лучший способ понять</li>
+                <li>Решайте задания прошлых лет для закрепления</li>
+
+                {% if subject == 'Русский язык' %}
+                    {% if exam == 'ЕГЭ' %}
+                    <li>Для подготовки к сочинению пишите по 1-2 текста в неделю</li>
+                    <li>Учите аргументы из литературы по основным темам</li>
+                    {% else %}
+                    <li>Тренируйте написание сжатого изложения</li>
+                    <li>Учите правила орфографии и пунктуации</li>
+                    {% endif %}
+
+                {% elif subject == 'Математика' or subject == 'Профильная математика' %}
+                    {% if exam == 'ЕГЭ' %}
+                    <li>Решайте не менее 10 задач ежедневно</li>
+                    <li>Особое внимание уделяйте задачам с развернутым ответом</li>
+                    {% else %}
+                    <li>Освойте базовые формулы и понятия</li>
+                    <li>Решайте задачи из реальной математики</li>
+                    {% endif %}
+
+                {% elif subject == 'Физика' %}
+                    <li>Всегда переводите единицы в СИ</li>
+                    <li>Рисуйте схемы и графики к задачам</li>
+                    {% if exam == 'ЕГЭ' %}
+                    <li>Уделяйте внимание квантовой физике и астрофизике</li>
+                    {% else %}
+                    <li>Освойте методы решения экспериментальных задач</li>
+                    {% endif %}
+
+                {% elif subject == 'Информатика' %}
+                    <li>Решайте задачи на программирование регулярно</li>
+                    <li>Тренируйте перевод между системами счисления</li>
+                    {% if exam == 'ЕГЭ' %}
+                    <li>Изучайте алгоритмы и структуры данных</li>
+                    {% else %}
+                    <li>Освойте работу с файлами и папками</li>
+                    {% endif %}
+                {% endif %}
+            </ul>
+
+            <div class="recommendations">
+                <h4><i class="fas fa-clock"></i> Рекомендуемое время подготовки:</h4>
+                <p>Ежедневно уделяйте {% if exam == 'ЕГЭ' %}3-4 часа{% else %}1-2 часа{% endif %} на подготовку к {{ subject }}.
+                Распределите время: 40% - теория, 60% - практика. Начинайте подготовку минимум за {% if exam == 'ЕГЭ' %}год{% else %}полгода{% endif %} до экзамена.</p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

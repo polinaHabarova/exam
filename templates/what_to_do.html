@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Что делать если... - {{ subject }} ({{ exam }})</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1><i class="fas fa-question-circle"></i> Что делать если...</h1>
+            <p class="subtitle">{{ subject }} ({{ exam }}) - Планы подготовки на разные сроки</p>
+        </div>
+
+        <a href="javascript:history.back()" class="btn back-btn">
+            <i class="fas fa-arrow-left"></i> Назад к предметам
+        </a>
+
+        <div class="time-grid">
+            <div class="time-column">
+                <div class="time-header">
+                    <i class="fas fa-calendar-alt"></i>
+                    <h2>Год</h2>
+                </div>
+                <div class="time-content">
+                    <p>Подготовка за год до экзамена</p>
+                    <div class="plan-details">
+                        <h4>План действий:</h4>
+                        <ul>
+                            <li>Изучение всей теории</li>
+                            <li>Систематические занятия 3-4 раза в неделю</li>
+                            <li>Постепенное наращивание сложности</li>
+                            <li>Регулярные проверки знаний</li>
+                        </ul>
+                    </div>
+                    <a href="{{ url_for('download_file', filename='год.pdf') }}" class="btn time-btn">
+                        <i class="fas fa-download"></i> Скачать подробный план
+                    </a>
+                </div>
+            </div>
+
+            <div class="time-column">
+                <div class="time-header">
+                    <i class="fas fa-calendar"></i>
+                    <h2>Полгода</h2>
+                </div>
+                <div class="time-content">
+                    <p>Интенсивная подготовка за 6 месяцев</p>
+                    <div class="plan-details">
+                        <h4>План действий:</h4>
+                        <ul>
+                            <li>Повторение сложных тем</li>
+                            <li>Усиленная практика (5-6 раз в неделю)</li>
+                            <li>Еженедельные тесты</li>
+                            <li>Фокус на пробелах в знаниях</li>
+                        </ul>
+                    </div>
+                    <a href="{{ url_for('download_file', filename='полгода.pdf') }}" class="btn time-btn">
+                        <i class="fas fa-download"></i> Скачать подробный план
+                    </a>
+                </div>
+            </div>
+
+            <div class="time-column">
+                <div class="time-header">
+                    <i class="fas fa-clock"></i>
+                    <h2>3 месяца</h2>
+                </div>
+                <div class="time-content">
+                    <p>Экспресс-подготовка за квартал</p>
+                    <div class="plan-details">
+                        <h4>План действий:</h4>
+                        <ul>
+                            <li>Фокус на ключевых темах</li>
+                            <li>Ежедневные занятия по 2-3 часа</li>
+                            <li>Решение полных вариантов ЕГЭ/ОГЭ</li>
+                            <li>Анализ ошибок и работа над ними</li>
+                        </ul>
+                    </div>
+                    <a href="{{ url_for('download_file', filename='3_месяца.pdf') }}" class="btn time-btn">
+                        <i class="fas fa-download"></i> Скачать подробный план
+                    </a>
+                </div>
+            </div>
+
+            <div class="time-column">
+                <div class="time-header">
+                    <i class="fas fa-hourglass-half"></i>
+                    <h2>Месяц</h2>
+                </div>
+                <div class="time-content">
+                    <p>Последний месяц подготовки</p>
+                    <div class="plan-details">
+                        <h4>План действий:</h4>
+                        <ul>
+                            <li>Повторение формул и правил</li>
+                            <li>Тайм-менеджмент на экзамене</li>
+                            <li>Психологическая подготовка</li>
+                            <li>Фокус на типичных ошибках</li>
+                        </ul>
+                    </div>
+                    <a href="{{ url_for('download_file', filename='месяц.pdf') }}" class="btn time-btn">
+                        <i class="fas fa-download"></i> Скачать подробный план
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="advice">
+            <h3><i class="fas fa-hands-helping"></i> Рекомендации:</h3>
+            <div class="advice-content">
+                <p>Выберите подходящий план в зависимости от оставшегося времени до экзамена и текущего уровня подготовки. Регулярность занятий важнее их длительности!</p>
+
+                <div class="recommendations">
+                    <h4>Общие советы для всех сроков:</h4>
+                    <ul>
+                        <li>Составьте четкий график занятий и придерживайтесь его</li>
+                        <li>Чередуйте теорию и практику</li>
+                        <li>Решайте задания прошлых лет</li>
+                        <li>Не забывайте про отдых и здоровый сон</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

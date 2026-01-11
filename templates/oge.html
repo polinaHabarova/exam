@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ОГЭ - Предметы</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <h1><i class="fas fa-school"></i> ОГЭ - Подготовка</h1>
+
+        <a href="{{ url_for('index') }}" class="btn back-btn">
+            <i class="fas fa-arrow-left"></i> На главную
+        </a>
+
+        <div class="subjects-grid">
+            <!-- Математика -->
+            <div class="subject-card">
+                <div class="subject-header">
+                    <i class="fas fa-calculator"></i>
+                    <h2>Математика</h2>
+                </div>
+                <div class="subject-buttons">
+                    <a href="{{ url_for('what_to_do', subject='Математика', exam='ОГЭ') }}" class="btn subject-btn">
+                        <i class="fas fa-question-circle"></i> Что делать если..?
+                    </a>
+                    <a href="{{ url_for('theory', subject='Математика', exam='ОГЭ') }}" class="btn subject-btn">
+                        <i class="fas fa-book"></i> Теория
+                    </a>
+                    <a href="{{ url_for('prototypes', subject='Математика', exam='ОГЭ') }}" class="btn subject-btn">
+                        <i class="fas fa-tasks"></i> Прототипы
+                    </a>
+                </div>
+            </div>
+
+            <!-- Информатика -->
+            <div class="subject-card">
+                <div class="subject-header">
+                    <i class="fas fa-laptop-code"></i>
+                    <h2>Информатика</h2>
+                </div>
+                <div class="subject-buttons">
+                    <a href="{{ url_for('what_to_do', subject='Информатика', exam='ОГЭ') }}" class="btn subject-btn">
+                        <i class="fas fa-question-circle"></i> Что делать если..?
+                    </a>
+                    <a href="{{ url_for('theory', subject='Информатика', exam='ОГЭ') }}" class="btn subject-btn">
+                        <i class="fas fa-book"></i> Теория
+                    </a>
+                    <a href="{{ url_for('prototypes', subject='Информатика', exam='ОГЭ') }}" class="btn subject-btn">
+                        <i class="fas fa-tasks"></i> Прототипы
+                    </a>
+                </div>
+            </div>
+
+            <!-- Физика -->
+            <div class="subject-card">
+                <div class="subject-header">
+                    <i class="fas fa-atom"></i>
+                    <h2>Физика</h2>
+                </div>
+                <div class="subject-buttons">
+                    <a href="{{ url_for('what_to_do', subject='Физика', exam='ОГЭ') }}" class="btn subject-btn">
+                        <i class="fas fa-question-circle"></i> Что делать если..?
+                    </a>
+                    <a href="{{ url_for('theory', subject='Физика', exam='ОГЭ') }}" class="btn subject-btn">
+                        <i class="fas fa-book"></i> Теория
+                    </a>
+                    <a href="{{ url_for('prototypes', subject='Физика', exam='ОГЭ') }}" class="btn subject-btn">
+                        <i class="fas fa-tasks"></i> Прототипы
+                    </a>
+                </div>
+            </div>
+
+            <!-- Русский язык -->
+            <div class="subject-card">
+                <div class="subject-header">
+                    <i class="fas fa-language"></i>
+                    <h2>Русский язык</h2>
+                </div>
+                <div class="subject-buttons">
+                    <a href="{{ url_for('what_to_do', subject='Русский язык', exam='ОГЭ') }}" class="btn subject-btn">
+                        <i class="fas fa-question-circle"></i> Что делать если..?
+                    </a>
+                    <a href="{{ url_for('theory', subject='Русский язык', exam='ОГЭ') }}" class="btn subject-btn">
+                        <i class="fas fa-book"></i> Теория
+                    </a>
+                    <a href="{{ url_for('prototypes', subject='Русский язык', exam='ОГЭ') }}" class="btn subject-btn">
+                        <i class="fas fa-tasks"></i> Прототипы
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
